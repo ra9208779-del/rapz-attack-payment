@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT RAPZ STORE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(125deg, #000428, #004e92, #000428);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .cyberpunk-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 0, 0.05) 0%, transparent 80%);
+            z-index: -1;
+        }
+
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to right, rgba(0, 247, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 247, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff, 0 0 30px #00f7ff;
+            position: relative;
+            display: inline-block;
+            color: #ff00ff;
+        }
+
+        .lightning {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bolt {
+            position: absolute;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom, transparent, #00f7ff, transparent);
+            animation: lightning 0.5s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes lightning {
+            0% {
+                height: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                height: 100px;
+                opacity: 0;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #00f7ff;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 5px #00f7ff;
+        }
+
+        .payment-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #00f7ff;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 350px;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 247, 255, 0.8);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+            color: #ff00ff;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+
+        .card-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .card-number {
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid #00f7ff;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #00f7ff;
+            color: #00f7ff;
+            padding: 0.3rem 0.7rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 247, 255, 0.2);
+        }
+
+        .qris-container {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .qris-image {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 1px solid #00f7ff;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .instructions {
+            margin-top: 3rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .instructions h2 {
+            color: #00f7ff;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 0;
+            color: #00f7ff;
+            border-top: 1px solid rgba(0, 247, 255, 0.3);
+        }
+
+        .scan-text {
+            animation: pulse 2s infinite;
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .payment-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyberpunk-bg"></div>
+    <div class="grid-lines"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="title">PAYMENT RAPZ STORE
+                <div class="lightning" id="lightning-container"></div>
+            </h1>
+            <p class="subtitle">Lakukan Pembayaran dengan Metode Pilihan Anda</p>
+        </header>
+        
+        <div class="payment-cards">
+            <div class="card">
+                <div class="card-header">
+                    <i class="card-icon fas fa-mobile-alt"></i>
+                    <h2 class="card-title">DANA</h2>
+                </div>
+                <div class="card-content">
+                    <p>Transfer ke nomor DANA berikut:</p>
+                    <div class="card-number">
+                        <span>0895-0790-7919</span>
+                        <button class="copy-btn" onclick="copyToClipboard('0895-0790-7919')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="scan-text">*Setelah transfer, kirim bukti ke admin</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="card-icon fas fa-wallet"></i>
+                    <h2 class="card-title">GOPAY</h2>
+                </div>
+                <div class="card-content">
+                    <p>Transfer ke nomor GOPAY berikut:</p>
+                    <div class="card-number">
+                        <span>0831-7229-9901</span>
+                        <button class="copy-btn" onclick="copyToClipboard('0831-7229-9901')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="scan-text">*Setelah transfer, kirim bukti ke admin</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="card-icon fas fa-qrcode"></i>
+                    <h2 class="card-title">QRIS</h2>
+                </div>
+                <div class="card-content">
+                    <p>Scan QR Code berikut untuk pembayaran:</p>
+                    <div class="qris-container">
+                        <img src="https://files.catbox.moe/9ufaxv.jpg" alt="QRIS Payment" class="qris-image">
+                    </div>
+                    <p class="scan-text">*Scan QR code di atas untuk pembayaran</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>Cara Pembayaran</h2>
+            <ol>
+                <li>Pilih metode pembayaran yang diinginkan (DANA, GOPAY, atau QRIS)</li>
+                <li>Untuk DANA/GOPAY, salin nomor tujuan dan transfer sesuai jumlah</li>
+                <li>Untuk QRIS, scan kode QR menggunakan aplikasi bank atau e-wallet Anda</li>
+                <li>Setelah pembayaran berhasil, simpan bukti transfer</li>
+                <li>Kirim bukti transfer kepada admin untuk konfirmasi</li>
+                <li>Tunggu konfirmasi dari admin bahwa pembayaran Anda telah diterima</li>
+            </ol>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 RAPZ STORE - Payment Gateway</p>
+            <p>Contact Admin: <a href="https://wa.me/6289507907919" style="color: #00f7ff;">0895-0790-7919</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Efek petir pada judul
+        function createLightning() {
+            const container = document.getElementById('lightning-container');
+            const boltCount = 3;
+            
+            for (let i = 0; i < boltCount; i++) {
+                const bolt = document.createElement('div');
+                bolt.classList.add('bolt');
+                
+                // Posisi acak
+                const left = Math.random() * 100;
+                bolt.style.left = `${left}%`;
+                
+                // Delay acak
+                const delay = Math.random() * 3;
+                bolt.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(bolt);
+                
+                // Hapus bolt setelah animasi selesai
+                setTimeout(() => {
+                    bolt.remove();
+                }, 3000);
+            }
+        }
+        
+        // Jalankan efek petir setiap 3.5 detik
+        setInterval(createLightning, 3500);
+        
+        // Fungsi copy to clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Berhasil disalin: ' + text);
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+            });
+        }
+        
+        // Inisialisasi awal
+        document.addEventListener('DOMContentLoaded', function() {
+            createLightning();
+        });
+    </script>
+</body>
+</html>
